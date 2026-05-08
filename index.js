@@ -16,6 +16,18 @@ app.get("/contatos", (req, res) => {
     res.json(contatos);
 });
 
+app.get("/contatos/:id", (req, res) => {
+    const id = parseInt(req.params.id);
+
+    const contato = contatos.find(contato => contato.id === id);
+
+    if (!contato) {
+        return res.status(404).json({ message: "Contato não encontrado" });
+    }
+
+    res.json(contato);
+});
+
 app.post("/contatos", (req, res) => {
     // Extrair as propriedades da requisição
     const { nome, email, telefone, nascimento, cep, bairro, logradouro, numero, estado, cidade } = req.body;
